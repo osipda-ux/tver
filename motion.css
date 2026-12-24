@@ -219,7 +219,6 @@ dialog::backdrop{background:#040a10ce;backdrop-filter:blur(7px)}
  .actions{animation-delay:.32s}.view-controls{animation-delay:.4s}
  .focus-point{animation:rise .7s var(--ease-out) .5s backwards}
  #point:before{animation:pulse 2s .75s ease-out 2}
- .back #scene{animation:establish 1.6s var(--ease-out)}
  #spec-card:not([hidden]),.open nav{animation:rise .23s var(--ease-out)}
  dialog[open]{animation:open-card .26s var(--ease-out)}
  dialog[open]::backdrop{animation:shade .22s ease}
@@ -229,7 +228,6 @@ dialog::backdrop{background:#040a10ce;backdrop-filter:blur(7px)}
  .fact-grid .lit:last-child .hot{animation:lower .85s var(--ease-out) .1s both}
 }
 @keyframes headline{from{transform:translateY(42%);opacity:0;clip-path:inset(0 0 52% 0)}to{opacity:1;transform:none;clip-path:inset(-10%)}}
-@keyframes establish{from{transform:scale(1.075)}to{transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes pulse{from{transform:scale(.95);opacity:1}to{transform:scale(1.5);opacity:0}}
 @keyframes shade{from{opacity:0}to{opacity:1}}
@@ -269,3 +267,80 @@ nav a{white-space:nowrap}
 }
 @keyframes loading{from{transform:translateX(-105%)}to{transform:translateX(265%)}}
 @keyframes detail-zoom{from{scale:1.05}to{scale:1}}
+
+/* A matching exposure control for the four workshop views. */
+#tour-toggle{position:relative}
+#tour-toggle[hidden],#tour-toggle.running use,#tour-toggle:not(.running) .pause-icon{display:none}
+#tour-toggle .tour-dial{position:absolute;width:calc(100% + 4px);height:calc(100% + 4px);transform:rotate(-90deg);pointer-events:none}
+.tour-dial circle{stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+#tour-toggle .pause-icon{stroke-width:2.7}
+#point-play #point-action{font-size:14px;color:inherit}
+#scene-name{display:inline-block}
+@media(min-width:701px){
+ .scene-label{min-width:222px;justify-content:flex-end}
+ .counter{margin:0 10px 0 12px}
+}
+@media(min-width:701px) and (max-width:890px){
+ .slide-controls{gap:7px}
+ .slide-controls .circle{width:39px;height:39px}
+ .counter{gap:8px;margin:0 5px}
+ .counter span{width:40px}
+ .scene-label{min-width:0}
+}
+@media(max-width:700px){
+ .scene-label{min-height:38px;justify-content:flex-start;flex:1}
+ .slide-controls{gap:7px}
+ .counter{margin:0 3px 0 0;gap:6px}
+ .counter span{width:24px}
+}
+@media(max-width:414px){
+ .counter span{display:none}
+ .counter b:after{content:'/';font-weight:500;color:#b1bfca;margin-left:5px}
+}
+@media(max-width:365px){.counter{display:none}}
+/* An exploded motor study links directly to the workshop in the archive. */
+#drive{display:block;width:min(100%,525px);margin-top:32px;border-radius:16px;color:#42596b}
+#drive .drawing{display:block;width:100%;height:auto;stroke-width:1.55}
+.guide{stroke:#b9c7d0;stroke-width:1}
+.ribs{stroke:#738693}
+.winding{stroke:#eb5b21;stroke-width:2.7}
+.trace{stroke:var(--accent);stroke-width:2;stroke-dasharray:.18 1;stroke-dashoffset:-1}
+#drive span{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;font-size:clamp(12px,1vw,15px);font-weight:720}
+#drive span svg{color:#e25923;width:18px}
+#drive small{font-weight:550;font-size:.94em}
+#drive:is(:hover,:focus-visible){color:#a63a10}
+@media(max-width:960px){#drive{margin:28px auto 0;max-width:430px}}
+@media(prefers-reduced-motion:no-preference){
+ #drive.lit .motor-housing{animation:appear .84s var(--ease-out) both}
+ #drive.lit .rotor{animation:seat-rotor 1.3s .15s var(--ease-out) both}
+ #drive.lit .shield{animation:seat-cover 1.3s .15s var(--ease-out) both}
+ #drive.lit .trace{animation:current-flow 1.45s .55s ease-in-out both}
+ #drive.lit .winding{animation:appear .8s .65s ease both}
+ #drive .drawing{transition:transform .6s var(--ease-out)}
+ #drive:is(:hover,:focus-visible) .drawing{transform:translateY(-4px)}
+ .handover li.lit:before{animation:mark-step .55s var(--ease-out) backwards}
+ .handover li:nth-child(2){--lag:.2s}
+ .handover li:nth-child(3){--lag:.4s}
+ .handover li.lit:before{animation-delay:var(--lag,0s)}
+ .handover li.lit:after{transition-delay:calc(.1s + var(--lag,0s))}
+}
+@keyframes mark-step{from{transform:scale(.75);background:#1f303e;color:white}}
+@keyframes appear{from{opacity:0}}
+@keyframes seat-rotor{from{transform:translateX(-48px);opacity:0}}
+@keyframes seat-cover{from{transform:translateX(60px);opacity:0}}
+@keyframes current-flow{from{stroke-dashoffset:.18}to{stroke-dashoffset:-1}}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .portrait.lit img{animation:follow-scroll linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ }
+}
+@keyframes follow-scroll{from{transform:scale(1.09) translateY(-3.5%)}to{transform:scale(1.09) translateY(3.5%)}}
+/* Slide the selection and dissolve the photographs in their existing slots. */
+@supports selector(:has(*)){
+ .filters{display:grid;grid-template-columns:repeat(2,1fr);position:relative;isolation:isolate;width:fit-content}
+ .filters:before{content:'';position:absolute;inset:5px auto 5px 5px;width:calc(50% - 6px);border-radius:40px;background:white;box-shadow:0 2px 6px #0f172a10;z-index:-1;transition:transform .44s var(--ease-out)}
+ .filters:has([data-filter=past][aria-pressed=true]):before{transform:translateX(calc(100% + 2px))}
+ .filters button[aria-pressed=true]{background:none;box-shadow:none}
+ .filters button{text-align:center}
+}
+#photos .fade-clone{width:100%;height:100%}

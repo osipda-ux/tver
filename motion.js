@@ -14,12 +14,13 @@ all('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
 const easeOut = 'cubic-bezier(.23,1,.32,1)';
 const point = $('#point'), card = $('#spec-card');
 const notes = [
-  ['При ремонте статора мастера укладывают новую обмотку в пазы. В фильме показано, как устроена мастерская.','tour'],
-  ['Посмотрите, какие специалисты работают с оборудованием и чему владельцы готовы обучить преемника.','people'],
-  ['На экскурсии можно проследить путь оборудования от въезда в цех до испытательного участка.','tour'],
-  ['Грузоподъёмность и высота подъёма определяют, какие заказы можно принять в работу. Посмотрите цех изнутри.','tour']
+  ['При ремонте статора мастера укладывают новую обмотку в пазы. В архивном фильме показано, как устроена мастерская.',86.32,'Обмотки в фильме'],
+  ['Посмотрите, какие специалисты работают с оборудованием и чему владельцы готовы обучить преемника.','people','Команда в фильме'],
+  ['На экскурсии можно проследить путь оборудования от въезда в цех до испытательного участка.','tour','Экскурсия по цеху'],
+  ['Грузоподъёмность и высота подъёма определяют, какие заказы можно принять в работу. В архивном фильме рассказывают о кран-балках.',43.15,'Кран-балки в фильме']
 ];
 function showPoint(on){
+  if(on===!card.hidden)return;
   point.setAttribute('aria-expanded',String(on));
   card.hidden=!on;
 }
@@ -28,6 +29,7 @@ function updatePoint(){
   point.setAttribute('aria-label','Подробнее о фото «'+photos[slides[current]]+'»');
   $('#spec-card strong').textContent=photos[slides[current]];
   $('#spec-card p').textContent=notes[current][0];
+  $('#point-action').textContent=notes[current][2];
 }
 updatePoint();
 point.onclick=()=>showPoint(card.hidden);
@@ -40,7 +42,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && !card.hidden){showPoint(false);point.focus({preventScroll:true})}
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.focus-point'))showPoint(false)});
-function changePhoto(img,key){
+function changePhoto(img,key,duration=480){
   const next=imgPath(key);
   if(img.getAttribute('src')===next)return;
   const container=img.parentElement;
@@ -52,17 +54,16 @@ function changePhoto(img,key){
     previous.removeAttribute('id');
     previous.classList.add('fade-clone');
     previous.setAttribute('aria-hidden','true');
+    previous.style.transform=getComputedStyle(img).transform;
+    previous.loading='eager';
     img.after(previous);
   }
-  img.alt=photos[key];
+  if(!img.closest('#photos'))img.alt=photos[key];
   img.src=next;
   if(!canFade)return;
   img.decode().then(()=>{
-    if(img.id==='scene' && img.getAttribute('src')===next){
-      img.animate([{transform:'scale(1.047)'},{transform:'scale(1)'}],{duration:1550,easing:easeOut});
-    }
     if(previous?.isConnected){
-      const fade=previous.animate([{opacity:1},{opacity:0}],{duration:480,easing:'ease-in-out',fill:'forwards'});
+      const fade=previous.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-in-out',fill:'forwards'});
       fade.onfinish=()=>previous.remove();
     }else if(!previous && img.getAttribute('src')===next){
       img.animate([{opacity:.45},{opacity:1}],{duration:240,easing:easeOut});
@@ -256,9 +257,20 @@ const enter=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'0px 0px -3% 0px'});
 all('.fact-grid>div,.section-top,.rows article,#deal>div:first-child,.film-grid>*,.quick,.case-grid>article,.tech-grid,.portrait,.handover li,#transfer h2,#economics>div:first-child,#faq h2,#faq details,#visit .split>*,#photos').forEach(el=>enter.observe(el));
-new MutationObserver(()=>all('#photos button').forEach((el,i)=>{
-  if(el.getBoundingClientRect().top<innerHeight)rise(el,Math.min(i,4)*45);
-})).observe(gallery,{childList:true});
+new MutationObserver(records=>{
+  for(const record of records){
+    record.removedNodes.forEach(el=>enter.unobserve(el));
+    record.addedNodes.forEach(el=>enter.observe(el));
+  }
+}).observe(gallery,{childList:true});
+const drawingObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    entry.target.classList.add('lit');
+    drawingObserver.unobserve(entry.target);
+  }
+},{threshold:.35});
+drawingObserver.observe($('#drive'));
 const links=all('#nav a').map(a=>[a,$(a.hash)]);
 const line=$('.read-track i');
 let frame=0, selected=null;
@@ -283,3 +295,94 @@ addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
 new ResizeObserver(schedule).observe(document.body);
 schedule();
+
+// The dial is also the clock. Pausing it freezes the photograph at the same instant.
+const scene=$('#scene'), tourButton=$('#tour-toggle');
+const cycle=8500;
+let touring=!calm.matches && !navigator.connection?.saveData;
+let visibleHero=false, requested=0, revision=0, dial, drift, upcoming;
+let firstReady=scene.complete;
+if(!firstReady){
+  const begin=()=>{firstReady=true;syncTour()};
+  scene.addEventListener('load',begin,{once:true});
+  scene.addEventListener('error',begin,{once:true});
+}
+function tourAllowed(){
+  return firstReady && touring && visibleHero && card.hidden && !document.hidden &&
+    !$('dialog[open]') && !header.classList.contains('open') &&
+    !$('.hero :focus-visible:not(#tour-toggle)');
+}
+function syncTour(){
+  const moving=tourAllowed();
+  const label=touring?'Приостановить смену фотографий':'Включить смену фотографий';
+  tourButton.setAttribute('aria-label',label);
+  tourButton.title=label;
+  tourButton.classList.toggle('running',touring);
+  if(!moving){
+    dial?.pause();
+    drift?.pause();
+    return;
+  }
+  if(!dial){
+    const options={duration:cycle,fill:'both'};
+    dial=$('.tour-dial circle').animate([{strokeDashoffset:1},{strokeDashoffset:0}],options);
+    if(!calm.matches){
+      const views=[{transform:'scale(1.005)'},{transform:'scale(1.065)'}];
+      if(current%2)views.reverse();
+      drift=scene.animate(views,options);
+    }
+    dial.onfinish=()=>{if(tourAllowed())advance(1,true)};
+    upcoming=new Image();
+    upcoming.fetchPriority='low';
+    upcoming.src=imgPath(slides[(current+1)%slides.length]);
+  }else if(dial.playState==='paused'){
+    if(dial.currentTime>=cycle)advance(1,true);
+    else{dial.play();drift?.play()}
+  }
+}
+function clearTour(){
+  if(dial){dial.onfinish=null;dial.cancel();dial=null}
+  drift?.cancel();
+  drift=null;
+  upcoming=null;
+}
+async function advance(step,automatic=false){
+  const token=++revision;
+  requested=(requested+step+slides.length)%slides.length;
+  const src=imgPath(slides[requested]);
+  const incoming=upcoming?.getAttribute('src')===src?upcoming:new Image();
+  if(!incoming.src)incoming.src=src;
+  try{await incoming.decode()}catch{
+    if(token===revision){
+      requested=current;
+      touring=false;
+      syncTour();
+    }
+    return;
+  }
+  if(token!==revision)return;
+  if(automatic && !tourAllowed()){requested=current;return}
+  displayScene(requested,automatic);
+  clearTour();
+  if(!calm.matches){
+    $('#scene-name').animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+      {duration:420,easing:easeOut});
+  }
+  syncTour();
+}
+tourButton.hidden=false;
+tourButton.onclick=()=>{touring=!touring;syncTour()};
+new IntersectionObserver(entries=>{
+  visibleHero=entries[entries.length-1].intersectionRatio>=.38;
+  syncTour();
+},{threshold:[0,.38]}).observe($('.hero'));
+const tourWatch=new MutationObserver(syncTour);
+for(const el of [header,card,...all('dialog')]){
+  tourWatch.observe(el,{attributes:true,attributeFilter:['class','hidden','open']});
+}
+document.addEventListener('visibilitychange',syncTour);
+$('.hero').addEventListener('focusin',syncTour);
+$('.hero').addEventListener('focusout',()=>queueMicrotask(syncTour));
+calm.addEventListener('change',()=>{touring=false;clearTour();syncTour()});
+$('#drive').onclick=()=>playFilm('long',75.1);
+syncTour();

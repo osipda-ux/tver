@@ -32,10 +32,10 @@ const imgPath = key => 'assets/'+key+'.webp';
 const slides=['motor','team','hall','crane'];
 const indexLabel = n => String(n).padStart(2,'0');
 let current=0;
-function advance(step){
-  current=(current+step+slides.length)%slides.length;
+function displayScene(index,automatic){
+  current=index;
   const key=slides[current];
-  changePhoto($('#scene'),key);
+  changePhoto($('#scene'),key,automatic?980:480);
   updatePoint();
   $('#scene-name').textContent=photos[key];
   $('#num').textContent=indexLabel(current+1);
@@ -50,8 +50,17 @@ const sets={
 let filter='shop', expanded=false;
 function renderGallery(){
   const keys=sets[filter];
-  gallery.replaceChildren();
-  keys.slice(0,expanded?keys.length:5).forEach(key=>{
+  const count=expanded?keys.length:5;
+  while(gallery.childElementCount>count)gallery.lastElementChild.remove();
+  keys.slice(0,count).forEach((key,i)=>{
+    const existing=gallery.children[i];
+    if(existing){
+      if(existing.dataset.photo===key)return;
+      existing.dataset.photo=key;
+      changePhoto(existing.querySelector('img'),key);
+      existing.querySelector('span').textContent=photos[key];
+      return;
+    }
     const button=document.createElement('button');
     button.className='photo';
     button.dataset.photo=key;
@@ -114,7 +123,7 @@ function swipe(element,fn){
   },{passive:true});
 }
 swipe($('.photo-frame'),showImage);
-swipe($('.hero'),advance);
+swipe($('.hero'),step=>advance(step));
 all('dialog').forEach(dialog=>{
   dialog.querySelector('[data-close]').onclick=()=>dismiss(dialog);
   dialog.addEventListener('click',e=>{
