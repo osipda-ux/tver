@@ -58,6 +58,9 @@ function changePhoto(img,key){
   img.src=next;
   if(!canFade)return;
   img.decode().then(()=>{
+    if(img.id==='scene' && img.getAttribute('src')===next){
+      img.animate([{transform:'scale(1.047)'},{transform:'scale(1)'}],{duration:1550,easing:easeOut});
+    }
     if(previous?.isConnected){
       const fade=previous.animate([{opacity:1},{opacity:0}],{duration:480,easing:'ease-in-out',fill:'forwards'});
       fade.onfinish=()=>previous.remove();
@@ -112,8 +115,36 @@ const panel=$('.archive-panel'), sample=$('#sample'), sampleButton=$('#sample-to
 const still=$('.return-photo'), progress=$('.sample-controls i'), clipStatus=$('#clip-status');
 const preview=$('.process-show'), picture=$('#detail-image');
 let activeClip='coil', inView=false, offered=false, resume=false, state='photo', generation=0;
+let clockFrame=0;
+function drawProgress(){
+  const ratio=sample.duration>0 ? sample.currentTime/sample.duration : 0;
+  progress.style.transform='scaleX('+ratio+')';
+}
+function tickProgress(){
+  drawProgress();
+  if(!sample.paused && state==='playing' && !calm.matches)
+    clockFrame=requestAnimationFrame(tickProgress);
+}
+// Keep the previous frame visible through the start of the next shot.
+function dissolveClip(){
+  if(calm.matches || !preview.classList.contains('show-clip') || sample.readyState<2)return;
+  const canvas=document.createElement('canvas');
+  canvas.className='archive-fade';
+  canvas.width=sample.videoWidth;
+  canvas.height=sample.videoHeight;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  try{ctx.drawImage(sample,0,0)}catch{return}
+  canvas.setAttribute('aria-hidden','true');
+  preview.append(canvas);
+  const effect=canvas.animate([{opacity:1},{opacity:0}],{duration:500,easing:'ease-in-out',fill:'forwards'});
+  effect.onfinish=effect.oncancel=()=>canvas.remove();
+}
 function clipState(next){
   state=next;
+  panel.dataset.state=next;
+  cancelAnimationFrame(clockFrame);
+  if(next==='playing')tickProgress();
   const loading=next==='loading', running=next==='playing';
   const actions={loading:'Отменить загрузку',playing:'Приостановить фрагмент',paused:'Продолжить просмотр',error:'Повторить загрузку'};
   const label=actions[next]||'Воспроизвести фрагмент';
@@ -121,13 +152,14 @@ function clipState(next){
   sampleButton.title=label;
   sampleButton.classList.toggle('playing',running||loading);
   const duration=(sample.duration||0).toFixed(1).replace('.',',')+' с';
-  const status={photo:'Фото участка',loading:'Загружаем видео…',playing:duration+' · Автоповтор',paused:duration+' · Пауза',error:'Ошибка загрузки. Нажмите ▶ ещё раз.'};
+  const status={photo:'Фото участка',loading:'Загружаем видео…',playing:duration+(sample.loop?' · Автоповтор':' · Просмотр'),paused:duration+' · Пауза',error:'Ошибка загрузки. Нажмите ▶ ещё раз.'};
   clipStatus.textContent=status[next];
   still.hidden=next==='photo'||next==='error';
   picture.inert=preview.classList.contains('show-clip');
 }
 function resetClip(next='photo'){
   ++generation;
+  dissolveClip();
   resume=false;
   sample.pause();
   preview.classList.remove('show-clip');
@@ -182,7 +214,7 @@ function selectOperation(item){
   }
   autoClip();
 }
-sample.ontimeupdate=()=>{progress.style.transform='scaleX('+(sample.currentTime/sample.duration||0)+')'};
+sample.ontimeupdate=drawProgress;
 sample.onended=()=>{if(state!=='photo')clipState('paused')};
 sample.onpause=()=>{if(sample.paused&&state==='playing')clipState('paused')};
 still.onclick=()=>{resetClip();picture.focus({preventScroll:true})};
