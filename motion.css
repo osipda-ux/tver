@@ -64,6 +64,9 @@ nav a[aria-current]::after{transform:scaleX(1)}
 .fact-grid svg{stroke-linecap:round}
 .fact-grid span{line-height:1.4;max-width:95%}
 .fact-grid b{font-weight:510}
+.fact-grid .crane-loads{white-space:nowrap}
+.fact-grid .crane-loads+span{text-wrap:balance}
+@media(max-width:440px){.fact-grid .crane-loads{font-size:clamp(20px,6.2vw,26px)}}
 .kicker{letter-spacing:.08em}
 .rows article,.handover li{position:relative}
 h2{font-weight:515;letter-spacing:-.012em}

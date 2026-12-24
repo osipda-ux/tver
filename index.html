@@ -17,9 +17,9 @@
 <meta property="og:image:alt" content="Трансформатор и подъёмное оборудование на площадке">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="motion.css?v=7">
+<link rel="stylesheet" href="motion.css?v=8">
 <script defer src="app.js?v=6"></script>
-<script defer src="motion.js?v=7"></script>
+<script defer src="motion.js?v=8"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -69,11 +69,11 @@
 <button class="circle" data-step="1" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button>
 </div></div>
 </section>
-<div class="facts"><div class="wrap fact-grid">
+<div class="facts" id="facts"><div class="wrap fact-grid">
 <div><svg viewBox="0 0 56 56"><path d="M4 48V24l14-7v9l14-8v8l11-6 1-13h6l2 41H4Zm7-12h6v5h-6zm13 0h6v5h-6zm13 0h6v5h-6z"/><path class="hot" d="M6 12 17 6v5l9-5"/></svg><div><b>2006</b><span>Основание бизнеса</span></div></div>
 <div><svg viewBox="0 0 56 56"><path d="M6 19h44M9 19v27h38V19M6 46h44M14 46v4m28-4v4M12 19v-5m-3 0h6m-6-4h6m-3 0V6m12 13v-5m-3 0h6m-6-4h6m-3 0V6m12 13v-5m-3 0h6m-6-4h6m-3 0V6M15 25v15m5-15v15m16-15v15m5-15v15"/><path class="hot" d="m30 23-5 10h6l-5 9"/></svg><div><b>110 кВ</b><span>Трансформаторы в проектах</span></div></div>
 <div><svg viewBox="0 0 56 56"><path d="M19 13h20a14 15 0 0 1 0 30H19a14 15 0 0 1 0-30ZM19 13a14 15 0 1 1 0 30M29 17h15m-12 5h16M34 28h16m-18 6h16M29 39h15M23 13V8h14v5M9 48h36m-32-6v6m27-5v5"/><circle class="hot" cx="19" cy="28" r="8"/><circle cx="19" cy="28" r="3"/></svg><div><b>6 и 10 кВ</b><span>Электродвигатели</span></div></div>
-<div><svg viewBox="0 0 56 56"><path d="M4 6h48v6H4zM15 12v7l7 10h12l7-10v-7M21 12v8m14-8v8m-7-8v8M24 29v4h8v-4"/><path class="hot" d="M28 34v5c8 0 9 12 0 12-6 0-7-6-7-8"/></svg><div><b>5 и 10 т</b><span>Кран-балки в мастерской</span></div></div>
+<div><svg viewBox="0 0 56 56"><path d="M4 6h48v6H4zM15 12v7l7 10h12l7-10v-7M21 12v8m14-8v8m-7-8v8M24 29v4h8v-4"/><path class="hot" d="M28 34v5c8 0 9 12 0 12-6 0-7-6-7-8"/></svg><div><b class="crane-loads">5, 10 и 50 т</b><span>Краны и кран-балки</span></div></div>
 </div></div>
 
 <section id="deal" class="wrap section split">
@@ -134,7 +134,7 @@
 <details open aria-current="step" data-photo="coil" name="process"><summary>Намотка и изоляция</summary><p>В мастерской показаны два станка для катушек трансформаторов. На отдельном станке наносят корпусную изоляцию перед укладкой катушек в пазы статора.</p></details>
 <details data-photo="dryer" name="process"><summary>Сушка активной части</summary><p>Для удаления влаги из изоляции используют термовакуумную камеру. В техническом описании указан объём 60 м³. На площадке стоит проверить цикл сушки и рабочие габариты.</p></details>
 <details data-photo="oil" name="process"><summary>Подготовка и анализ масла</summary><p>На участке есть ёмкости для хранения масла, центрифуга и фильтры. Перед заливкой масло очищают и осушают. В архивном видео показан анализ пробы.</p></details>
-<details data-photo="main" name="process"><summary>Подъём и перемещение</summary><p>Владельцы показывают кран-балки на 5 и 10 тонн. Для конкретного заказа важно сверить паспорта, освидетельствование и высоту подъёма на всём пути от въезда до рабочего места.</p></details>
+<details data-photo="main" name="process"><summary>Подъём и перемещение</summary><p>В центре мастерской установлен стационарный кран на 50 тонн для разгрузки тяжёлого оборудования. Рядом стоит кран на 10 тонн. Кран-балка на 5 тонн перемещается вдоль всей мастерской. На осмотре стоит сверить паспорта кранов, сроки освидетельствования и высоту подъёма.</p></details>
 <details data-photo="test" name="process"><summary>Испытания после ремонта</summary><p>Для проверки оборудования используют стационарный стенд. В описании мастерской указано напряжение 45 кВ. Объём испытаний и порядок выдачи протоколов уточняют под заказ.</p></details>
 </div>
 <div class="archive-panel">
