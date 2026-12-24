@@ -17,9 +17,9 @@
 <meta property="og:image:alt" content="Трансформатор и подъёмное оборудование на площадке">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="motion.css?v=6">
+<link rel="stylesheet" href="motion.css?v=7">
 <script defer src="app.js?v=6"></script>
-<script defer src="motion.js?v=6"></script>
+<script defer src="motion.js?v=7"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -128,10 +128,10 @@
 </div></section>
 
 <section class="wrap section" id="tech">
-<div class="section-top"><h2>Оснащение цеха</h2><p>Выберите операцию и посмотрите короткий фрагмент из архива. Характеристики приведены по данным владельцев. Состояние и комплектацию станков можно проверить на месте.</p></div>
+<div class="section-top"><h2>Оснащение цеха</h2><p>Посмотрите пять архивных фрагментов подряд или выберите интересующую операцию. Характеристики приведены по данным владельцев. Состояние и комплектацию станков можно проверить на месте.</p></div>
 <div class="tech-grid">
 <div id="process">
-<details open data-photo="coil" name="process"><summary>Намотка и изоляция</summary><p>В мастерской показаны два станка для катушек трансформаторов. На отдельном станке наносят корпусную изоляцию перед укладкой катушек в пазы статора.</p></details>
+<details open aria-current="step" data-photo="coil" name="process"><summary>Намотка и изоляция</summary><p>В мастерской показаны два станка для катушек трансформаторов. На отдельном станке наносят корпусную изоляцию перед укладкой катушек в пазы статора.</p></details>
 <details data-photo="dryer" name="process"><summary>Сушка активной части</summary><p>Для удаления влаги из изоляции используют термовакуумную камеру. В техническом описании указан объём 60 м³. На площадке стоит проверить цикл сушки и рабочие габариты.</p></details>
 <details data-photo="oil" name="process"><summary>Подготовка и анализ масла</summary><p>На участке есть ёмкости для хранения масла, центрифуга и фильтры. Перед заливкой масло очищают и осушают. В архивном видео показан анализ пробы.</p></details>
 <details data-photo="main" name="process"><summary>Подъём и перемещение</summary><p>Владельцы показывают кран-балки на 5 и 10 тонн. Для конкретного заказа важно сверить паспорта, освидетельствование и высоту подъёма на всём пути от въезда до рабочего места.</p></details>
@@ -145,7 +145,7 @@
 <button id="detail-image" class="photo" data-photo="coil" aria-label="Увеличить фотографию выбранного участка"><img loading="lazy" src="assets/coil.webp" alt="Катушки для трансформаторов"><span>Катушки для трансформаторов</span></button>
 <div class="process-film"><video id="sample" muted playsinline preload="none" aria-label="Архивный фрагмент без звука"></video></div>
 </div>
-<div class="clip-meta"><small role="status" id="clip-status">Фото участка</small><button class="return-photo" hidden>Фото участка</button></div>
+<div class="clip-meta"><small role="status" id="clip-status">Фото участка</small><button id="sample-replay" hidden><svg aria-hidden="true"><use href="#play"/></svg>Смотреть сначала</button><button class="return-photo" hidden>Фото участка</button></div>
 <button class="archive-link" data-movie="long" data-chapter="archive"><svg><use href="#play"/></svg>Смотреть архивную часть фильма</button>
 </div>
 </div></section>

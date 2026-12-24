@@ -104,9 +104,12 @@ all('details').forEach(item=>{
   item.querySelector('summary').onclick=e=>{
     e.preventDefault();
     const opening=!item.open || !!item.dataset.closing;
-    if(opening && item.closest('#process')){
-      all('#process details[open]').forEach(s=>{if(s!==item&&!s.dataset.closing)expand(s,false)});
-      selectOperation(item);
+    if(item.closest('#process')){
+      readingOperation=true;
+      if(opening){
+        closeOtherOperations(item);
+        selectOperation(item);
+      }
     }
     expand(item,opening);
   };
@@ -115,10 +118,13 @@ all('details').forEach(item=>{
 const panel=$('.archive-panel'), sample=$('#sample'), sampleButton=$('#sample-toggle');
 const still=$('.return-photo'), progress=$('.sample-controls i'), clipStatus=$('#clip-status');
 const preview=$('.process-show'), picture=$('#detail-image');
-let activeClip='coil', inView=false, offered=false, resume=false, state='photo', generation=0;
+const operations=all('#process details'), replayButton=$('#sample-replay');
+let clipIndex=0, readingOperation=false;
+let inView=false, offered=false, resume=false, state='photo', generation=0;
 let clockFrame=0;
 function drawProgress(){
-  const ratio=sample.duration>0 ? sample.currentTime/sample.duration : 0;
+  const fraction=sample.duration>0 ? sample.currentTime/sample.duration : 0;
+  const ratio=state==='photo'||state==='error'?0:(clipIndex+fraction)/operations.length;
   progress.style.transform='scaleX('+ratio+')';
 }
 function tickProgress(){
@@ -147,13 +153,15 @@ function clipState(next){
   cancelAnimationFrame(clockFrame);
   if(next==='playing')tickProgress();
   const loading=next==='loading', running=next==='playing';
-  const actions={loading:'Отменить загрузку',playing:'Приостановить фрагмент',paused:'Продолжить просмотр',error:'Повторить загрузку'};
+  const actions={loading:'Отменить загрузку',playing:'Приостановить фрагмент',paused:'Продолжить просмотр',ended:'Смотреть сначала',error:'Повторить загрузку'};
   const label=actions[next]||'Воспроизвести фрагмент';
   sampleButton.setAttribute('aria-label',label);
   sampleButton.title=label;
   sampleButton.classList.toggle('playing',running||loading);
-  const duration=(sample.duration||0).toFixed(1).replace('.',',')+' с';
-  const status={photo:'Фото участка',loading:'Загружаем видео…',playing:duration+(sample.loop?' · Автоповтор':' · Просмотр'),paused:duration+' · Пауза',error:'Ошибка загрузки. Нажмите ▶ ещё раз.'};
+  const title=operations[clipIndex].querySelector('summary').textContent;
+  const status={photo:'Фото участка',loading:'Загружаем видео…',playing:title,paused:'Пауза · '+title,
+    ended:'Все фрагменты просмотрены',error:'Ошибка загрузки. Нажмите ▶ ещё раз.'};
+  replayButton.hidden=next!=='ended';
   clipStatus.textContent=status[next];
   still.hidden=next==='photo'||next==='error';
   picture.inert=preview.classList.contains('show-clip');
@@ -164,7 +172,7 @@ function resetClip(next='photo'){
   resume=false;
   sample.pause();
   preview.classList.remove('show-clip');
-  sample.onplaying=sample.onwaiting=sample.onerror=null;
+  sample.onplaying=sample.onwaiting=sample.onerror=sample.onended=null;
   if(sample.hasAttribute('src')){
     sample.removeAttribute('src');
     sample.load();
@@ -174,7 +182,7 @@ function resetClip(next='photo'){
 }
 function runClip(){
   const token=++generation;
-  const url='media/shop/'+activeClip+'.mp4?v=4';
+  const url='media/shop/'+operations[clipIndex].dataset.photo+'.mp4?v=4';
   const current=()=>token===generation;
   const fallback=err=>{
     if(!current())return;
@@ -182,7 +190,16 @@ function runClip(){
     else resetClip('error');
   };
   sample.muted=true;
-  sample.loop=!calm.matches;
+  sample.loop=false;
+  sample.onended=()=>{
+    if(!current() || !sample.ended)return;
+    if(clipIndex+1<operations.length)playOperation(clipIndex+1);
+    else{
+      resume=false;
+      clipState('ended');
+      drawProgress();
+    }
+  };
   sample.onplaying=()=>{
     if(!current()||sample.paused)return;
     preview.classList.add('show-clip');
@@ -201,26 +218,48 @@ function autoClip(){
     offered=true;runClip();
   }
 }
-function selectOperation(item){
+function closeOtherOperations(item){
+  for(const other of operations){
+    if(other!==item && other.open && !other.dataset.closing)expand(other,false);
+  }
+}
+function playOperation(index){
+  const item=operations[index];
+  if(index===0)readingOperation=false;
+  // Follow the film until a visitor chooses a description to read.
+  if(!readingOperation && !$('#process :focus-visible')){
+    closeOtherOperations(item);
+    if(!item.open || item.dataset.closing)expand(item,true);
+  }
+  selectOperation(item,true);
+}
+function selectOperation(item,playlist=false){
   const key=item.dataset.photo;
   picture.dataset.photo=key;
   changePhoto($('#detail-image img'),key);
   $('#detail-image span').textContent=photos[key];
   resetClip();
-  activeClip=key;
-  offered=false;
-  $('.sample-controls b').textContent=indexLabel(all('#process details').indexOf(item)+1)+' / 05';
-  if(matchMedia('(max-width:700px)').matches && panel.getBoundingClientRect().top<header.offsetHeight-15){
+  operations[clipIndex].removeAttribute('aria-current');
+  clipIndex=operations.indexOf(item);
+  item.setAttribute('aria-current','step');
+  $('.sample-controls b').textContent=indexLabel(clipIndex+1)+' / '+indexLabel(operations.length);
+  offered=playlist;
+  resume=playlist;
+  if(!playlist && matchMedia('(max-width:700px)').matches && panel.getBoundingClientRect().top<header.offsetHeight-15){
     panel.scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'});
   }
   autoClip();
 }
 sample.ontimeupdate=drawProgress;
-sample.onended=()=>{if(state!=='photo')clipState('paused')};
-sample.onpause=()=>{if(sample.paused&&state==='playing')clipState('paused')};
+replayButton.onclick=()=>{
+  sampleButton.focus({preventScroll:true});
+  playOperation(0);
+};
+sample.onpause=()=>{if(sample.paused&&!sample.ended&&state==='playing')clipState('paused')};
 still.onclick=()=>{resetClip();picture.focus({preventScroll:true})};
 sampleButton.onclick=()=>{
   offered=true;resume=false;
+  if(state==='ended'){playOperation(0);return}
   if(state==='loading'){resetClip();return}
   if(state==='playing'){sample.pause();clipState('paused');return}
   runClip();
@@ -239,7 +278,7 @@ all('dialog').forEach(el=>pauseForDialog.observe(el,{attributes:true,attributeFi
 new IntersectionObserver(entries=>{
   const entry=entries[entries.length-1];
   inView=entry.isIntersecting&&entry.intersectionRatio>=.3;
-  if(inView)autoClip();else if(!entry.isIntersecting)suspend();
+  if(inView)autoClip();else suspend();
 },{threshold:[0,.3]}).observe(panel);
 function rise(el,delay=0){
   if(calm.matches)return;

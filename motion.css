@@ -91,7 +91,7 @@ h2{font-weight:515;letter-spacing:-.012em}
 #process details{counter-increment:process}
 #process summary{justify-content:flex-start;gap:16px}
 #process summary:before{content:'0'counter(process);border-radius:50%;background:#edf1f3;display:grid;place-items:center;flex:none;height:38px;width:38px;color:#50606d;font-size:14px;transition:background .25s,color .25s}
-#process details[open] summary:before{background:var(--accent);color:var(--ink)}
+#process details[aria-current=step] summary:before{background:var(--accent);color:var(--ink)}
 #process summary:after{margin-left:auto}
 summary:after{transition:transform .25s var(--ease-out)}
 details[open] summary:after{transform:rotate(180deg)}
@@ -344,3 +344,11 @@ nav a{white-space:nowrap}
  .filters button{text-align:center}
 }
 #photos .fade-clone{width:100%;height:100%}
+
+#sample-replay{color:#ff986e;font-size:14px;font-weight:700;line-height:1.35;align-items:center;gap:6px;min-height:36px}
+#sample-replay:not([hidden]){display:inline-flex}
+#sample-replay svg{width:16px}
+#sample-replay:hover{color:white}
+.archive-panel[data-state=ended] #clip-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#clip-status{line-height:1.4}
+@media(max-width:375px){#sample-replay{font-size:12px;gap:3px}.return-photo{font-size:12px}}
