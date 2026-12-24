@@ -108,64 +108,106 @@ all('details').forEach(item=>{
   };
 });
 
-const panel=$('.process-show'), sample=$('#sample'), sampleButton=$('#sample-toggle');
-const still=$('.return-photo'), progress=$('.sample-controls i');
-let activeClip='coil', inView=false, offered=false;
-function clipState(){
-  sampleButton.classList.toggle('playing',!sample.paused);
-  sampleButton.setAttribute('aria-label',sample.paused?'Воспроизвести фрагмент':'Приостановить фрагмент');
+const panel=$('.archive-panel'), sample=$('#sample'), sampleButton=$('#sample-toggle');
+const still=$('.return-photo'), progress=$('.sample-controls i'), clipStatus=$('#clip-status');
+const preview=$('.process-show'), picture=$('#detail-image');
+let activeClip='coil', inView=false, offered=false, resume=false, state='photo', generation=0;
+function clipState(next){
+  state=next;
+  const loading=next==='loading', running=next==='playing';
+  const actions={loading:'Отменить загрузку',playing:'Приостановить фрагмент',paused:'Продолжить просмотр',error:'Повторить загрузку'};
+  const label=actions[next]||'Воспроизвести фрагмент';
+  sampleButton.setAttribute('aria-label',label);
+  sampleButton.title=label;
+  sampleButton.classList.toggle('playing',running||loading);
+  const duration=(sample.duration||0).toFixed(1).replace('.',',')+' с';
+  const status={photo:'Фото участка',loading:'Загружаем видео…',playing:duration+' · Автоповтор',paused:duration+' · Пауза',error:'Ошибка загрузки. Нажмите ▶ ещё раз.'};
+  clipStatus.textContent=status[next];
+  still.hidden=next==='photo'||next==='error';
+  picture.inert=preview.classList.contains('show-clip');
 }
-function resetClip(){
+function resetClip(next='photo'){
+  ++generation;
+  resume=false;
   sample.pause();
-  panel.classList.remove('show-clip');
-  if(sample.readyState)sample.currentTime=0;
+  preview.classList.remove('show-clip');
+  sample.onplaying=sample.onwaiting=sample.onerror=null;
+  if(sample.hasAttribute('src')){
+    sample.removeAttribute('src');
+    sample.load();
+  }
   progress.style.transform='scaleX(0)';
-  clipState();
+  clipState(next);
 }
 function runClip(){
-  const url='media/shop/'+activeClip+'.mp4';
-  if(sample.getAttribute('src')!==url)sample.src=url;
+  const token=++generation;
+  const url='media/shop/'+activeClip+'.mp4?v=4';
+  const current=()=>token===generation;
+  const fallback=err=>{
+    if(!current())return;
+    if(err?.name==='NotAllowedError')resetClip();
+    else resetClip('error');
+  };
   sample.muted=true;
-  panel.classList.add('show-clip');
-  sample.play().catch(err=>{if(err.name!=='AbortError')resetClip()});
+  sample.loop=!calm.matches;
+  sample.onplaying=()=>{
+    if(!current()||sample.paused)return;
+    preview.classList.add('show-clip');
+    clipState('playing');
+  };
+  sample.onerror=()=>{if(current() && sample.error)fallback()};
+  sample.onwaiting=()=>{if(current()&&!sample.paused&&sample.readyState<3)clipState('loading')};
+  if(sample.getAttribute('src')!==url)sample.src=url;
+  clipState('loading');
+  sample.play().catch(fallback);
 }
 function autoClip(){
-  if(!offered && inView && !calm.matches && !navigator.connection?.saveData &&
-    !document.hidden && !$('dialog[open]')){
+  if(!inView || document.hidden || $('dialog[open]'))return;
+  if(resume){resume=false;runClip();return}
+  if(!offered&&!calm.matches&&!navigator.connection?.saveData){
     offered=true;runClip();
   }
 }
 function selectOperation(item){
   const key=item.dataset.photo;
-  $('#detail-image').dataset.photo=key;
+  picture.dataset.photo=key;
   changePhoto($('#detail-image img'),key);
   $('#detail-image span').textContent=photos[key];
   resetClip();
   activeClip=key;
   offered=false;
   $('.sample-controls b').textContent=indexLabel(all('#process details').indexOf(item)+1)+' / 05';
-  if(matchMedia('(max-width:700px)').matches && panel.getBoundingClientRect().bottom<header.offsetHeight+80){
+  if(matchMedia('(max-width:700px)').matches && panel.getBoundingClientRect().top<header.offsetHeight-15){
     panel.scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'});
   }
   autoClip();
 }
-sample.onplaying=clipState;
-sample.onpause=clipState;
 sample.ontimeupdate=()=>{progress.style.transform='scaleX('+(sample.currentTime/sample.duration||0)+')'};
-sample.onended=resetClip;
-still.onclick=()=>{resetClip();$('#detail-image').focus({preventScroll:true})};
-sampleButton.onclick=()=>{offered=true;sample.paused?runClip():sample.pause()};
-calm.addEventListener('change',()=>{if(calm.matches)resetClip()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)sample.pause()});
-const pauseForDialog=new MutationObserver(()=>{if($('dialog[open]'))sample.pause()});
-all('dialog').forEach(el=>pauseForDialog.observe(el,{attributes:true,attributeFilter:['open']}));
-new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting && entry.intersectionRatio>=.3;
-  if(inView)autoClip();else if(!entry.isIntersecting && !sample.paused) {
-    setTimeout(()=>{if(!inView && !sample.paused)sample.pause()},450);
+sample.onended=()=>{if(state!=='photo')clipState('paused')};
+sample.onpause=()=>{if(sample.paused&&state==='playing')clipState('paused')};
+still.onclick=()=>{resetClip();picture.focus({preventScroll:true})};
+sampleButton.onclick=()=>{
+  offered=true;resume=false;
+  if(state==='loading'){resetClip();return}
+  if(state==='playing'){sample.pause();clipState('paused');return}
+  runClip();
+};
+function suspend(){
+  if(state==='playing'||state==='loading'){
+    if(state==='loading')resetClip();
+    else{sample.pause();clipState('paused')}
+    resume=true;
   }
+}
+calm.addEventListener('change',()=>{if(calm.matches)resetClip()});
+document.addEventListener('visibilitychange',()=>document.hidden?suspend():autoClip());
+const pauseForDialog=new MutationObserver(()=>$('dialog[open]')?suspend():autoClip());
+all('dialog').forEach(el=>pauseForDialog.observe(el,{attributes:true,attributeFilter:['open']}));
+new IntersectionObserver(entries=>{
+  const entry=entries[entries.length-1];
+  inView=entry.isIntersecting&&entry.intersectionRatio>=.3;
+  if(inView)autoClip();else if(!entry.isIntersecting)suspend();
 },{threshold:[0,.3]}).observe(panel);
-
 function rise(el,delay=0){
   if(calm.matches)return;
   el.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],
