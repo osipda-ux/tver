@@ -8,11 +8,18 @@
 <meta name="referrer" content="no-referrer">
 <title>Продажа предприятия в Твери · Ремонт трансформаторов и электродвигателей</title>
 <meta name="description" content="Производственная база в Твери. Видеотур по цеху, примеры ремонтов и разговор с владельцами об обучении и передаче управления.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Продаётся предприятие по ремонту трансформаторов и электродвигателей в Твери">
+<meta property="og:description" content="Экскурсия по цеху, примеры ремонтов и разговор с владельцами о передаче управления. Узнайте цену и договоритесь об осмотре.">
+<meta property="og:url" content="https://osipda-ux.github.io/tver/">
+<meta property="og:image" content="https://osipda-ux.github.io/tver/assets/case23.webp">
+<meta property="og:image:alt" content="Трансформатор и подъёмное оборудование на площадке">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="motion.css">
-<script defer src="app.js"></script>
-<script defer src="motion.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="motion.css?v=3">
+<script defer src="app.js?v=3"></script>
+<script defer src="motion.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -43,9 +50,9 @@
 <div class="wrap intro">
 <div class="place"><span><svg><use href="#pin"/></svg>Тверь</span><i></i>Продаётся действующий бизнес</div>
 <h1><span>Ремонт силовых</span> <span>трансформаторов</span> <span>и электродвигателей</span></h1>
-<p>Цех с участками намотки, сушки и испытаний. Владельцы готовы обучить вашего специалиста и помочь с передачей управления.</p>
+<p>В цехе выполняют намотку, сушку и испытания. Владельцы готовы обучить вашего специалиста на реальном заказе и помочь с передачей управления.</p>
 <div class="actions">
-<a href="#visit" class="btn solid">Запросить осмотр <svg><use href="#ne"/></svg></a>
+<a href="#visit" class="btn solid" data-intent="tour">Запросить осмотр <svg><use href="#ne"/></svg></a>
 <button class="trailer" data-movie="short"><span class="circle"><svg><use href="#play"/></svg></span>Смотреть презентацию <small>02:56</small></button>
 </div>
 </div>
@@ -67,8 +74,8 @@
 
 <section id="deal" class="wrap section split">
 <div><p class="kicker">Состав сделки</p><h2>Своя ремонтная база<br>для ваших заказов</h2>
-<p class="lead">Какие операции вы отдаёте подрядчикам? Привезите на осмотр чертёж двигателя или паспорт трансформатора. С техническим руководителем можно пройти весь маршрут заказа и оценить, что получится делать своими силами.</p>
-<a class="link" href="#visit">Обсудить состав сделки <svg><use href="#ne"/></svg></a></div>
+<p class="lead">Если вы отдаёте ремонт подрядчикам, возьмите на осмотр паспорт трансформатора или чертёж двигателя. Вместе с техническим руководителем пройдите путь заказа по цеху и оцените, какие работы сможете выполнять сами.</p>
+<a class="link" href="#visit" data-intent="price">Узнать цену и состав сделки <svg><use href="#ne"/></svg></a></div>
 <div class="rows">
 <article><h3>Производственная площадка</h3><p>По словам владельцев, в 2006 году они выкупили часть производственных мастерских. Сейчас они предлагают передать мастерские и участок с въездом для тяжёлого транспорта. Границы, площади и права на объекты нужно сверить со свежими выписками ЕГРН.</p></article>
 <article><h3>Оборудование и оснастка</h3><p>В цехах можно осмотреть станки, подъёмные механизмы, маслохозяйство и стенд. Список передаваемых позиций стороны согласуют после инвентаризации.</p></article>
@@ -120,31 +127,49 @@
 <section class="wrap section split" id="economics">
 <div><p class="kicker">Экономика покупки</p><h2>Какие заказы выгодно<br>взять в свой цех?</h2>
 <p class="lead">Начните с заказов, которые сейчас отдаёте на сторону. Сопоставьте их с возможностями мастерской и рассчитайте затраты на тот же объём своими силами.</p>
-<p>Цена обсуждается с собственниками. Подтверждённой отчётности для расчёта прибыли и срока окупаемости в материалах нет.</p></div>
+<p>Цену и состав сделки обсудите с собственниками. Для расчёта прибыли и срока окупаемости запросите отчётность, историю заказов и расходы на оборудование.</p></div>
 <div class="rows"><h3>Что запросить до сделки</h3>
 <article><h4>Загрузка и выручка</h4><p>Договоры, акты и оплаты за последние два года. Отдельно — подписанные заказы, заявки и предварительные переговоры.</p></article>
 <article><h4>Себестоимость ремонта</h4><p>Калькуляции по трём типовым заказам с учётом меди, изоляции, масла, труда, перевозки и привлечённых специалистов.</p></article>
 <article><h4>Деньги на запуск и обслуживание</h4><p>Авансы, отсрочки платежей, долги, потребность в оборотных средствах и затраты на обслуживание станков.</p></article>
-<button class="link" data-intent="Документы и экономика">Запросить данные <svg><use href="#ne"/></svg></button>
+<a href="#visit" class="link" data-intent="docs">Запросить финансовые данные <svg><use href="#ne"/></svg></a>
 </div></section>
 
 <section class="faq section" id="faq"><div class="wrap split"><h2>Вопросы покупателей</h2><div>
-<details><summary>Почему собственники продают предприятие?</summary><p>В интервью владельцы говорят, что хотят передать управление и сохранить профиль мастерских. Марина также упоминает занятость в другом бизнесе. Причины текущей загрузки стоит обсудить на встрече.</p></details>
+<details><summary>Как узнать цену и что входит в сделку?</summary><p>Напишите Дмитрию в Telegram или MAX. Уточните цену и запросите перечень оборудования, сведения о правах на цех и землю и условия участия владельцев после сделки.</p><a class="link" href="#visit" data-intent="price">Обсудить цену <svg><use href="#ne"/></svg></a></details>
+<details><summary>Почему собственники продают предприятие?</summary><p>В интервью владельцы говорят, что хотят передать управление и сохранить профиль мастерских. Марина также упоминает занятость в другом бизнесе. Текущую загрузку можно обсудить на встрече.</p></details>
 <details><summary>Как будет оформлена сделка?</summary><p>Собственники рассматривают продажу долей. Окончательная структура сделки, юридическое лицо и перечень активов подлежат согласованию после проверки документов.</p></details>
 <details><summary>Какая площадь у участка и мастерской?</summary><p>В свидетельстве 2013 года на участок указаны 2 257 м². В свидетельстве на здание указаны 522,3 м², в описании владельцев — 680 м². Чтобы установить актуальные площади, нужно сопоставить выписки ЕГРН и технический план.</p></details>
 <details><summary>Перейдут ли клиенты новому владельцу?</summary><p>Владельцы готовы познакомить покупателя с историей заказов. Продолжение работы с каждым клиентом зависит от действующих договоров, согласий и новых договорённостей.</p></details>
 <details><summary>Можно ли приехать с главным инженером?</summary><p>Да, при запросе осмотра укажите состав группы и оборудование, которое хотите увидеть. Время визита и возможность показа в работе нужно согласовать с владельцами.</p></details>
 </div></div></section>
 
-<section class="dark section" id="visit"><div class="wrap split"><div><p class="kicker">Тверь</p><h2>Осмотрите цех<br>вместе с владельцами</h2><p class="lead">Расскажите, какие заказы вы планируете разместить. Так к встрече можно подготовить нужные узлы, примеры работ и вопросы к технологу.</p>
-<div class="contact"><strong>Дмитрий Осипов</strong><span>Координатор осмотра · <a href="https://t.me/osipda" target="_blank" rel="noopener noreferrer">Telegram @osipda</a></span></div></div>
-<form id="request">
-<label>Как к вам обращаться<input name="person" maxlength="80" autocomplete="name" required placeholder="Имя и фамилия" pattern=".*\S.*"></label>
-<label>Контакт для ответа<input name="contact" maxlength="100" required placeholder="Телефон, почта или @telegram"></label>
-<label class="full">Цель обращения<select name="intent"><option>Осмотр предприятия</option><option>Документы и экономика</option><option>Встреча с собственниками</option><option>Условия передачи бизнеса</option></select></label>
-<label class="full">Комментарий <span>· по желанию</span><textarea rows="3" maxlength="500" name="note" placeholder="Компания, интересующее оборудование, удобная дата"></textarea></label>
-<button class="btn solid full" type="submit">Подготовить запрос <svg><use href="#arrow"/></svg></button>
-<small class="full">Форма подготовит текст на вашем устройстве. Проверьте его и отправьте Дмитрию в Telegram.</small>
+<section class="dark section" id="visit" aria-labelledby="visit-title">
+<div class="wrap split">
+<div class="visit-intro">
+<p class="kicker">Связаться с Дмитрием</p>
+<h2 id="visit-title"><span>Узнайте цену <br>и договоритесь <br>об осмотре</span><span class="compact-title">Цена и осмотр</span></h2>
+<p class="lead">Можно приехать с главным инженером. Укажите, какое оборудование хотите проверить, чтобы владельцы подготовились к встрече.</p>
+<div class="contact"><strong>Дмитрий Осипов</strong><span>Координатор осмотра · Тверь</span>
+<div class="channels"><a id="direct-tg" href="https://t.me/osipda" target="_blank" rel="noopener noreferrer">Telegram @osipda</a><a id="direct-max" href="https://max.ru/u/f9LHodD0cOI3Wx6uuQbGrRYdHMbtMYkC032ahAepbNgRs5g3dj53FfMYpYs" target="_blank" rel="noopener noreferrer">Профиль MAX</a><button type="button" id="qr-open" aria-haspopup="dialog" aria-controls="qr-dialog">QR-код MAX</button></div></div>
+</div>
+<form id="request" aria-label="Подготовить сообщение Дмитрию">
+<label class="full">Что вас интересует?
+<select name="intent" id="intent">
+<option value="price">Цена и состав сделки</option>
+<option value="tour">Осмотр предприятия</option>
+<option value="docs">Финансы и документы</option>
+<option value="handover">Передача управления</option>
+</select></label>
+<div class="full"><div class="message-label"><label for="message">Ваше сообщение</label><button type="button" id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/></svg>Скопировать</button></div>
+<textarea id="message" rows="4" maxlength="500" spellcheck="true" aria-describedby="send-tip">Дмитрий, здравствуйте! Интересует покупка предприятия в Твери. Какая сейчас цена и что входит в сделку?</textarea>
+<div role="status" id="copy-status"></div></div>
+<small class="full" id="send-tip">В Telegram текст появится в чате. Для MAX скопируйте его и вставьте в чат.</small>
+<div class="full send-options">
+<a class="btn solid" id="to-telegram" href="https://t.me/osipda" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2.1 11.1 20.7 3.8q1.9-.7 1.5 1.5l-3 14.3q-.4 1.8-2 1l-5.8-4.3q-1-.8 0-1.8l6.5-6.2q.6-.8-.4-.4l-9.4 6.2q-.8.5-1.8.2l-4.1-1.4q-1.9-.7-.1-1.8z"/></svg>Telegram <svg aria-hidden="true"><use href="#ne"/></svg></a>
+<a class="btn outline" id="to-max" href="https://max.ru/u/f9LHodD0cOI3Wx6uuQbGrRYdHMbtMYkC032ahAepbNgRs5g3dj53FfMYpYs" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1-4.9 18.7L3 22q-1 .3-.8-1L3 16.4A10 10 0 0 1 12 2zm0 4.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 1 0 0-10.4z"/></svg>MAX <svg aria-hidden="true"><use href="#ne"/></svg></a>
+</div>
+<small class="full confirm">Проверьте текст и нажмите «Отправить» в чате с Дмитрием.</small>
 </form>
 </div></section></main>
 <footer class="dark"><div class="wrap"><a class="brand" href="#top"><img loading="lazy" src="assets/mark.svg" width="38" height="36" alt="">Энергоремонт</a><span>Тверь · Информация для покупателей</span><a href="#top">Наверх ↑</a></div></footer>
@@ -152,6 +177,10 @@
 <video id="full-film" controls playsinline preload="none"></video><p class="video-note"></p><div id="chapters" aria-label="Главы фильма"></div></dialog>
 <dialog id="lightbox" aria-label="Просмотр фотографий"><div class="dialog-bar"><span id="image-count"></span><button data-close aria-label="Закрыть фото"><svg><use href="#close"/></svg></button></div>
 <div class="photo-frame"><button class="circle prev" data-shift="-1" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><img alt=""><button class="circle" data-shift="1" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div><p aria-live="polite"></p></dialog>
-<dialog id="draft" aria-labelledby="draft-title"><div class="dialog-bar"><h3 id="draft-title">Проверьте запрос</h3><button data-close aria-label="Изменить запрос"><svg><use href="#close"/></svg></button></div>
-<textarea aria-label="Текст запроса" rows="8" maxlength="1200"></textarea><p>Запрос ещё не отправлен. Скопируйте текст и вставьте в чат с Дмитрием.</p><div><button class="btn outline" id="copy">Скопировать</button><a class="btn solid" href="https://t.me/osipda" target="_blank" rel="noopener noreferrer">Открыть Telegram <svg><use href="#ne"/></svg></a></div><small role="status"></small></dialog>
+<dialog id="qr-dialog" aria-labelledby="qr-title">
+<div class="dialog-bar"><h3 id="qr-title">Написать в MAX</h3><button data-close aria-label="Закрыть QR-код"><svg><use href="#close"/></svg></button></div>
+<img loading="lazy" src="assets/max-code.png" width="225" height="225" alt="QR-код профиля Дмитрия Осипова в MAX">
+<p>Наведите камеру телефона на код, откройте профиль Дмитрия и напишите ему о покупке предприятия в Твери.</p>
+<a class="btn solid" href="https://max.ru/u/f9LHodD0cOI3Wx6uuQbGrRYdHMbtMYkC032ahAepbNgRs5g3dj53FfMYpYs" target="_blank" rel="noopener noreferrer">Открыть MAX <svg><use href="#ne"/></svg></a>
+</dialog>
 </body></html>

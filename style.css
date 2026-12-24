@@ -151,17 +151,13 @@ dialog::backdrop{background:#04080dec}
 .dialog-bar button{display:grid;place-items:center;width:42px;height:42px;flex:none}
 .dialog-bar button:hover{color:var(--accent)}
 video#full-film{width:100%;display:block;max-height:57dvh;aspect-ratio:16/9;background:#000}
-.video-note,#lightbox p,#draft p{color:var(--pale);font-size:14px;padding:14px 22px}
+.video-note,#lightbox p{color:var(--pale);font-size:14px;padding:14px 22px}
 #chapters{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 20px}
 #chapters button{font-size:13px;border:1px solid #ffffff4f;padding:8px 11px;border-radius:4px}
 #chapters .current,#chapters button:hover{border-color:var(--accent);color:#ff935f}
 .photo-frame{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:0 20px}
 .photo-frame img{height:72dvh;object-fit:contain;min-width:0}
 #lightbox{text-align:center;background:#101921}
-#draft{width:min(92vw,600px);padding:24px}
-#draft .dialog-bar,#draft p{padding-inline:0}
-#draft>div:not(.dialog-bar){display:flex;gap:10px;flex-wrap:wrap}
-#draft small{display:block;margin-top:10px}
 @media(max-width:1120px){
 :root{--head:74px;--gutter:4vw}
 nav{gap:13px;font-size:13px}.brand{font-size:20px}.brand img{height:36px}.top-contact{gap:12px}
@@ -259,7 +255,7 @@ footer .wrap{padding-block:26px}footer span{display:none}
 #chapters button{font-size:12px;padding:8px}
 .dialog-bar{padding:6px 12px}.dialog-bar h3{font-size:17px}
 .video-note{font-size:13px;padding:12px}.contact{margin-top:20px}
-#draft{padding:14px}#draft .btn{width:100%;min-height:46px}
+
 }
 @media(max-width:370px){.top-contact svg{display:none}.scene-label svg{display:none}.fact-grid>div{gap:6px}.fact-grid svg{width:25px}.counter span{width:22px}.counter{margin-right:0}.bar{gap:8px}.place{gap:8px}}
 @media(max-height:520px) and (orientation:landscape){video#full-film{max-height:73dvh}.dialog-bar{padding-block:1px}}
@@ -270,3 +266,57 @@ footer .wrap{padding-block:26px}footer span{display:none}
 .poster[data-movie=long] .circle{top:58%}
 .poster[data-movie=long]:after{background:linear-gradient(0deg,#07121af2,transparent 58%),#09192422}
 @media(max-width:700px){.poster[data-movie=long] .circle{top:54%}}
+
+/* Buyer contact */
+#faq details .link{margin:0 0 22px}
+#visit .visit-intro{min-width:0}
+.compact-title{display:none}
+#visit .lead{max-width:31em}
+#request{min-width:0;gap:16px;border:1px solid #ffffff26;border-radius:var(--radius);background:#13202a;padding:clamp(20px,2.4vw,36px)}
+#request select,#request textarea{background:#0b161f;line-height:1.55}
+#request textarea{min-height:128px;margin-top:3px;field-sizing:content;max-height:300px}
+#request select{padding-right:7px;text-overflow:ellipsis}
+#request small{line-height:1.48}
+.channels,.message-label,#copy,.send-options{display:flex;align-items:center}
+.channels{margin-top:12px;gap:12px 20px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.channels button{border-bottom:1px dashed #afbdc8;color:var(--pale)}
+.message-label{justify-content:space-between;gap:4px;flex-wrap:wrap}
+#copy{color:#ffa077;gap:5px;font-size:14px;font-weight:700;min-height:38px}
+#copy svg{width:17px;height:17px}
+#copy-status{font-size:14px;color:#99ebc6}
+#copy-status:not(:empty){padding-top:10px}
+.send-options{gap:12px}
+.send-options .btn{flex:1;gap:10px;min-height:55px;padding:0 14px}
+.send-options .btn svg:first-child{width:23px;height:23px}
+#request .confirm{text-align:center;color:#becbd5;font-size:13px}
+#qr-dialog{width:min(92vw,400px);color:white;text-align:center;padding:0 0 24px}
+#qr-dialog img{width:min(75%,250px);height:auto;margin:8px auto;border-radius:18px}
+#qr-dialog p{padding:12px 24px 20px;color:var(--pale);font-size:15px}
+@media(hover:hover){.channels a:hover,.channels button:hover,#copy:hover{color:#ffb194}}
+@media(max-width:960px){
+ #visit .split{gap:25px}
+ #visit .lead{margin:16px 0}
+ .contact{margin-top:22px}
+ .channels{margin-top:6px}
+}
+@media(max-width:700px){
+ #visit .kicker,#visit h2 span:first-child,#visit .lead{display:none}
+ #visit h2 .compact-title{display:inline}
+ #visit .contact{margin-top:12px;gap:0}
+ #visit .contact strong{font-size:18px}
+ #visit .split{gap:16px}
+ #visit h2{font-size:clamp(33px,8.75vw,45px)}
+ #request{padding:17px 15px;gap:12px}
+ #request textarea{padding:10px 12px}
+ .send-options{gap:8px}
+ .send-options .btn{min-height:50px;gap:6px;padding:0 7px}
+ .send-options .btn svg:last-child{display:none}
+ .channels{gap:8px 14px;font-size:13px}
+ .channels a,.channels button{padding-block:4px}
+}
+@media(max-width:375px){
+ #request select{padding-left:6px}
+ #request textarea{min-height:154px}
+ .message-label label,#copy{font-size:13px}
+ .send-options .btn{font-size:14px}
+}

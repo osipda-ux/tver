@@ -175,32 +175,40 @@ video.onerror=()=>{if(player.open)note.textContent='Не удалось откр
 player.onclose=()=>{video.pause();video.onloadedmetadata=null;video.removeAttribute('src');video.load()};
 all('[data-movie]').forEach(b=>b.onclick=()=>playFilm(b.dataset.movie,b.dataset.chapter));
 
-const form=$('#request'),draft=$('#draft'),requestText=$('#draft textarea');
-const contact=form.elements.contact;
-contact.oninput=()=>contact.setCustomValidity('');
-$('[data-intent]').onclick=e=>{
-  form.elements.intent.value=e.currentTarget.dataset.intent;
-  $('#visit').scrollIntoView({behavior:calm.matches?'auto':'smooth'});
-  form.elements.person.focus({preventScroll:true});
+const form=$('#request'), intent=$('#intent'), message=$('#message');
+const feedback=$('#copy-status'), tg=$('#to-telegram'), copy=$('#copy');
+const drafts={
+  price:message.defaultValue,
+  tour:'Дмитрий, здравствуйте! Интересует покупка предприятия в Твери. Когда можно осмотреть цех и встретиться с владельцами?',
+  docs:'Дмитрий, здравствуйте! Рассматриваю покупку предприятия в Твери. Какие данные о выручке, расходах и загрузке цеха можно изучить до встречи?',
+  handover:'Дмитрий, здравствуйте! Интересует покупка предприятия в Твери. Как владельцы планируют обучать преемника и сколько времени готовы участвовать в передаче управления?'
 };
-form.onsubmit=e=>{
-  e.preventDefault();
-  const data=Object.fromEntries(new FormData(form));
-  const value=data.contact.trim();
-  if(!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value)||/^@[A-Za-z0-9_]{4,32}$/.test(value)||
-      (/^\+?[\d\s()\-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g,''))))){
-    contact.setCustomValidity('Укажите телефон с кодом, почту или имя в Telegram с символом @.');
-    contact.reportValidity();return;
-  }
-  requestText.value=['Дмитрий, здравствуйте! Меня зовут '+data.person.trim()+'.',
-    'Интересует покупка предприятия по ремонту трансформаторов и электродвигателей в Твери.',
-    'Цель обращения — '+data.intent.toLowerCase()+'.',data.note.trim(),'Для связи — '+value].filter(Boolean).join('\n');
-  $('#draft small').textContent='';
-  draft.showModal();
+let activeTopic='price';
+function selectTopic(next){
+  drafts[activeTopic]=message.value;
+  intent.value=activeTopic=next;
+  message.value=drafts[next];
+  feedback.textContent='';
+}
+form.onsubmit=e=>e.preventDefault();
+intent.onchange=()=>selectTopic(intent.value);
+all('[data-intent]').forEach(a=>a.addEventListener('click',()=>selectTopic(a.dataset.intent)));
+message.oninput=()=>{feedback.textContent=''};
+tg.onclick=()=>{
+  // The message stays on this page until the visitor chooses Telegram.
+  const text=message.value.trim();
+  tg.href=$('#direct-tg').href+(text?'?text='+encodeURIComponent(text):'');
+  setTimeout(()=>{tg.href=$('#direct-tg').href},0);
 };
-$('#copy').onclick=async()=>{
+copy.onclick=async()=>{
+  const text=message.value.trim();
+  if(!text){feedback.textContent='Введите текст сообщения.';message.focus();return}
   let copied=false;
-  try{await navigator.clipboard.writeText(requestText.value);copied=true}
-  catch{requestText.focus();requestText.select();try{copied=document.execCommand('copy')}catch{}}
-  $('#draft small').textContent=copied?'Запрос скопирован.':'Текст выделен. Выберите «Копировать».';
+  try{await navigator.clipboard.writeText(text);copied=true}
+  catch{
+    message.focus({preventScroll:true});message.select();
+    try{copied=document.execCommand('copy')}catch{}
+  }
+  feedback.textContent=copied?'Скопировано. Вставьте текст в чат и отправьте.':'Текст выделен. Выберите «Копировать» и вставьте его в чат.';
 };
+$('#qr-open').onclick=()=>$('#qr-dialog').showModal();

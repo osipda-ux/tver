@@ -195,7 +195,7 @@ dialog::backdrop{background:#040a10ce;backdrop-filter:blur(7px)}
  .handover li{padding-left:51px}
  .handover li:before{width:36px;height:36px}
  .handover li:not(:last-child):after{left:17px;top:42px}
- #visit{padding-top:calc(54px + var(--edge))}
+ #visit{padding-top:calc(28px + var(--edge))}
  #chapters button{padding:8px 10px}
 }
 @media(max-width:374px){.actions .trailer{font-size:13px}.filters button{padding-inline:10px}}
